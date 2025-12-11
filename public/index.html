@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Gestión de Empleados - Company DB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <h1>🏢 Sistema de Gestión de Empleados</h1>
+      <p class="subtitle">Proyecto Final - Ingeniería en Sistemas Computacionales</p>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+
+    <!-- Sección de Controles -->
+    <section class="controls-section">
+      <button id="btn-add" class="btn btn-primary">
+        <span class="icon">➕</span> Agregar Empleado
+      </button>
+      <button id="btn-refresh" class="btn btn-secondary">
+        <span class="icon">🔄</span> Actualizar Lista
+      </button>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Buscar por nombre o SSN...">
+        <span class="icon">🔍</span>
+      </div>
+    </section>
+
+    <!-- Mensajes de Estado -->
+    <div id="message-container" class="message-container hidden"></div>
+
+    <!-- Modal de Formulario -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modal-title">Agregar Empleado</h2>
+          <button id="btn-close-modal" class="btn-close">&times;</button>
+        </div>
+
+        <form id="employee-form">
+          <div class="form-grid">
+            <!-- Información Personal -->
+            <div class="form-section">
+              <h3>Información Personal</h3>
+
+              <div class="form-group">
+                <label for="fname">Nombre *</label>
+                <input type="text" id="fname" name="Fname" required maxlength="15">
+              </div>
+
+              <div class="form-group">
+                <label for="minit">Inicial del Segundo Nombre</label>
+                <input type="text" id="minit" name="Minit" maxlength="1" placeholder="Opcional">
+              </div>
+
+              <div class="form-group">
+                <label for="lname">Apellido *</label>
+                <input type="text" id="lname" name="Lname" required maxlength="15">
+              </div>
+
+              <div class="form-group">
+                <label for="ssn">SSN (9 dígitos) *</label>
+                <input type="text" id="ssn" name="Ssn" required pattern="[0-9]{9}" maxlength="9" placeholder="123456789">
+                <small>Número de Seguro Social (9 dígitos)</small>
+              </div>
+
+              <div class="form-group">
+                <label for="bdate">Fecha de Nacimiento</label>
+                <input type="date" id="bdate" name="Bdate">
+              </div>
+
+              <div class="form-group">
+                <label for="sex">Sexo</label>
+                <select id="sex" name="Sex">
+                  <option value="">Seleccionar</option>
+                  <option value="M">Masculino</option>
+                  <option value="F">Femenino</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Información Laboral -->
+            <div class="form-section">
+              <h3>Información Laboral</h3>
+
+              <div class="form-group">
+                <label for="address">Dirección</label>
+                <input type="text" id="address" name="Address" maxlength="35" placeholder="123 Main St, City, State">
+              </div>
+
+              <div class="form-group">
+                <label for="salary">Salario</label>
+                <input type="number" id="salary" name="Salary" step="0.01" min="0" placeholder="30000.00">
+              </div>
+
+              <div class="form-group">
+                <label for="dno">Departamento *</label>
+                <select id="dno" name="Dno" required>
+                  <option value="">Cargando...</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="super_ssn">Supervisor (SSN)</label>
+                <input type="text" id="super_ssn" name="Super_ssn" pattern="[0-9]{9}" maxlength="9" placeholder="Opcional">
+                <small>SSN del supervisor (9 dígitos)</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btn-submit">
+              <span class="icon">💾</span> Guardar
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-cancel">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Tabla de Empleados -->
+    <section class="table-section">
+      <div class="table-header">
+        <h2>Lista de Empleados</h2>
+        <span id="employee-count" class="count-badge">0 empleados</span>
+      </div>
+
+      <div class="table-container">
+        <table id="employees-table">
+          <thead>
+            <tr>
+              <th>SSN</th>
+              <th>Nombre Completo</th>
+              <th>Fecha Nac.</th>
+              <th>Sexo</th>
+              <th>Departamento</th>
+              <th>Salario</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="employees-tbody">
+            <tr>
+              <td colspan="7" class="loading">Cargando empleados...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2024 Sistema de Gestión de Empleados | Proyecto Final ISC</p>
+      <p class="tech-stack">Node.js • Express • MySQL • JWT • JavaScript • HTML5 • CSS3</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
